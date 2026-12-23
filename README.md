@@ -13,16 +13,16 @@ English: a Claude skill for English listening practice. Replies are shown in Chi
 Windows（PowerShell）：
 
 ```powershell
-git clone https://github.com/henry-haoran-han/speak-english-show-chinese "$env:TEMP\sesc"; New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills" | Out-Null; Copy-Item -Recurse -Force "$env:TEMP\sesc\speak-english-show-chinese" "$env:USERPROFILE\.claude\skills\"
+git clone https://github.com/henry-mr-frog/speak-english-show-chinese "$env:TEMP\sesc"; New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills" | Out-Null; Copy-Item -Recurse -Force "$env:TEMP\sesc\speak-english-show-chinese" "$env:USERPROFILE\.claude\skills\"
 ```
 
 macOS：
 
 ```sh
-git clone https://github.com/henry-haoran-han/speak-english-show-chinese /tmp/sesc && mkdir -p ~/.claude/skills && cp -R /tmp/sesc/speak-english-show-chinese ~/.claude/skills/
+git clone https://github.com/henry-mr-frog/speak-english-show-chinese /tmp/sesc && mkdir -p ~/.claude/skills && cp -R /tmp/sesc/speak-english-show-chinese ~/.claude/skills/
 ```
 
-用 Claude 桌面版或网页版：下载 [speak-english-show-chinese.skill](https://github.com/henry-haoran-han/speak-english-show-chinese/raw/main/speak-english-show-chinese.skill)，在设置里的 Skills 页面上传。
+用 Claude 桌面版或网页版：下载 [speak-english-show-chinese.skill](https://github.com/henry-mr-frog/speak-english-show-chinese/raw/main/speak-english-show-chinese.skill)，在设置里的 Skills 页面上传。
 
 ## 使用
 
