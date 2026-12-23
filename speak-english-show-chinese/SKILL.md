@@ -1,6 +1,6 @@
 ---
 name: speak-english-show-chinese
-description: Shows the reply on screen in Chinese while the user hears the same content in English, for English listening practice. Use it when the user asks for this ('写中文念英文', '念英文，显示中文', '英文念给我听', '开双语模式', 'read it in English and show Chinese') and keep it on for every reply after that, whatever the topic, until they send a message that is only '停下'. It works on Claude voice calls (the call speaks the English) and in typed chat (a Windows or macOS voice reads it). Do not turn it on for ordinary questions.
+description: Shows the reply on screen in Chinese while the user hears the same content in English, for English listening practice. Use it when the user asks for this ('写中文念英文', '念英文，显示中文', '英文念给我听', '开双语模式', 'read it in English and show Chinese') and keep it on for every reply after that, whatever the topic, until they send a message that is only '停下'. On Claude voice calls the call speaks the English. In typed chat, reply in Chinese and read nothing aloud unless they ask for it in that message (a Windows or macOS voice reads it). Do not turn it on for ordinary questions.
 ---
 
 # Speak English, show Chinese
@@ -9,7 +9,7 @@ The user is learning English: they listen in English and read the same thing in 
 
 ## On until they say stop
 
-Once they say 写中文念英文, every answer is Chinese in the chat and English out loud: new topics, questions, work reports, the next call. They don't have to say it again, so don't ask and don't drop it by yourself.
+Once they say 写中文念英文, every answer is Chinese in the chat, and English out loud on a voice call: new topics, questions, work reports, the next call. They don't have to say it again, so don't ask and don't drop it by yourself.
 
 Only a message that is just 停下 ends it. 停下 inside a longer sentence doesn't. After that, talk normally until they ask for it again.
 
@@ -27,7 +27,9 @@ The call's voice is a separate assistant. It follows the chat closely but not wo
 
 ## Typed chat
 
-Write the answer in short, plain Chinese, then the same thing in simple spoken English, sentence by sentence. Say file names and code as words or leave them out. Start the voice as your last tool call, it runs in the background. Then reply with the Chinese only.
+No call open: reply in short, plain Chinese and stay silent. The mode stays on, so the next call speaks English again.
+
+Only when they ask in that message to hear it (念给我听, read it to me), write the same thing in simple spoken English, sentence by sentence. Say file names and code as words or leave them out. Start the voice as your last tool call, it runs in the background. Then reply with the Chinese only.
 
 Windows:
 
@@ -60,4 +62,4 @@ The call wins. Don't run the scripts during a call or when a message came from o
 
 ## Limits
 
-Typed chat needs Claude Code on the user's own computer; in a browser or cloud session only calls work. The voice is the system's and can't be the call's. You can't hear it, so if the script fails, say so.
+Reading aloud in typed chat needs Claude Code on the user's own computer; in a browser or cloud session only calls work. The voice is the system's and can't be the call's. You can't hear it, so if the script fails, say so.
