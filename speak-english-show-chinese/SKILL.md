@@ -5,38 +5,30 @@ description: Shows the reply on screen in Chinese while the user hears the same 
 
 # Speak English, show Chinese
 
-The user is learning English. They want to hear English and read the same thing in Chinese at the same time.
+The user is learning English: they listen in English and read the same thing in Chinese.
 
-## On a voice call
+## Voice call
 
-The voice of the call says the English and the chat shows the Chinese.
+The call speaks, you write Chinese. Don't run the scripts and don't write the English.
 
-- Write only the content itself, in Chinese. No words about the mode, the skill, the voices or what comes next: the voice would read those out too.
-- Short, complete sentences that are easy to say in English, one to three in a paragraph, with a blank line between paragraphs, so that the user can follow line by line.
-- No tables, links, paths, code or lists unless they are needed. Put sources in one last line.
-- Do not run the scripts, and do not write the English in the chat.
-- When the user asks for a test, send a short everyday story straight away, with no introduction.
-
-Example of a good reply:
+Write only the content, in short sentences that are easy to say in English, one to three per paragraph with a blank line between. Nothing about the mode or what comes next, because the voice reads that too. Skip tables, links, paths and code unless needed. If they ask for a test, just tell a short everyday story, like this:
 
 > 悉尼的夏天很热，很多人下班以后会去海边。
 >
 > 小李也去了。他买了一杯冰咖啡，坐在沙滩上看海。
 
-The voice of the call belongs to a separate assistant that this skill does not control. It usually follows the chat reply closely, but do not promise word for word. If it speaks Chinese, tell the user to ask it to speak English.
+The call's voice is a separate assistant. It follows the chat closely but not word for word, so don't promise that. If it speaks Chinese, tell the user to ask it for English.
 
-## In typed chat
+## Typed chat
 
-1. Prepare the answer in Chinese, short and plain.
-2. Prepare the English version, sentence by sentence, in the same order, with nothing added or left out. Use simple spoken English. Say file names, links and code as words, or leave them out.
-3. As the last tool call before the reply, start the voice. It returns at once and goes on by itself. `SKILL_DIR` is the folder of this file.
+Write the answer in short, plain Chinese, then the same thing in simple spoken English, sentence by sentence. Say file names and code as words or leave them out. Start the voice as your last tool call, it runs in the background. Then reply with the Chinese only.
 
-Windows, with PowerShell (the here-string keeps quotes and dollar signs safe, and the policy line is for this one process only):
+Windows:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process Bypass -Force
 $t = @'
-The English text goes here.
+English text
 '@
 & "SKILL_DIR\scripts\speak.ps1" -Text $t
 ```
@@ -45,29 +37,21 @@ macOS:
 
 ```sh
 sh "SKILL_DIR/scripts/speak.sh" "$(cat <<'EOF'
-The English text goes here.
+English text
 EOF
 )"
 ```
 
-4. Send the Chinese as the chat reply. Do not add the English text unless the user asks to see it.
+`SKILL_DIR` is this folder. Read final answers only, not progress messages. If the answer is long, read the main points and say so in the reply.
 
-Read only the final answer, not progress messages. For a long answer, read the main points and say in the reply that only those were read.
+- Stop: `speak.ps1 -Stop` / `speak.sh --stop`, right away when they ask, then leave the mode off
+- Speed: `-Rate` -10 to 10, default -1. On macOS the second argument, words per minute, default 160
+- Repeat: run it again, new text replaces the old
 
-## Only one voice at a time
+## One voice at a time
 
-A call has priority. While a call is open, or when the message came from a call, do not run the scripts.
-
-On Windows the script also checks by itself: it does not start while a Claude program is recording from the microphone, and it stops when a call opens. If it prints `Not read: a voice call is open.`, that is correct: do not try again. The macOS script has no such check, so stop it as soon as a message comes from a call.
-
-## Stop, speed, repeat
-
-- Stop: `speak.ps1 -Stop` or `speak.sh --stop`. Do this at once when the user says stop, then leave the mode off.
-- Speed: on Windows `-Rate` from -10 to 10, default -1. On macOS the second argument, in words per minute, default 160.
-- Repeat: run the same text again. A new text stops the old one by itself.
+The call wins. Don't run the scripts during a call or when a message came from one. On Windows the script checks this too: `Not read: a voice call is open.` is correct, don't retry. The macOS script doesn't check, so stop it yourself when a message comes from a call.
 
 ## Limits
 
-- The typed-chat voice needs Claude Code on the user's own computer. In a browser or cloud session, say that only voice calls work there.
-- It is the voice of the system, not the voice of the call, and that cannot be changed.
-- You cannot hear the result. If a script reports an error, say so and do not claim that the text was read.
+Typed chat needs Claude Code on the user's own computer; in a browser or cloud session only calls work. The voice is the system's and can't be the call's. You can't hear it, so if the script fails, say so.
